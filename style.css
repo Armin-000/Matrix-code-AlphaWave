@@ -1,6 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
 
-/* --- Variable Declarations --- */
 :root {
   --main-blue: #034e8c;
   --light-blue: #ffffff;
@@ -9,7 +8,6 @@
   --dark-translucent: rgba(17, 22, 36, 0.7);
 }
 
-/* --- Base & Layout (Mobile-First) --- */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -60,7 +58,6 @@ body {
   align-items: center;
 }
 
-/* --- Text & Elements --- */
 .logo-img {
   max-width: 120px;
   margin-bottom: 1rem;
@@ -158,14 +155,13 @@ body {
   opacity: 0.8;
 }
 
-/* --- Buttons & Forms --- */
 #contactForm {
   margin-top: 1.5rem;
 }
 
 .contact-button {
-  display: inline-block;
-  margin-top: 1.5rem;
+  display: block;
+  margin: 1.5rem auto 0;
   padding: 12px 24px;
   border: 1px solid rgba(0, 146, 199, 1);
   background-color: rgba(0, 146, 199, 1);
@@ -177,7 +173,7 @@ body {
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 1.5px;
-  width: 100%;
+  text-align: center;
 }
 
 .contact-button:hover {
@@ -290,25 +286,21 @@ body {
   margin-right: 10px;
 }
 
-/* --- Animations --- */
 @keyframes blink {
   50% {
     opacity: 0;
   }
 }
 
-/* --- Media Queries --- */
-/* Small devices (e.g., phones) */
 @media (max-width: 768px) {
   .logo-img {
-    max-width: 150px; /* Povećano da bi logo bio veći na manjim ekranima */
+    max-width: 150px;
   }
   .contact-button {
     width: 60%;
   }
 }
 
-/* Medium devices (e.g., tablets) */
 @media (min-width: 600px) {
   .logo-img {
     max-width: 250px;
@@ -337,7 +329,6 @@ body {
   }
 }
 
-/* Large devices (e.g., desktops) */
 @media (min-width: 1024px) {
   .logo-img {
     max-width: 300px;
