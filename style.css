@@ -9,7 +9,7 @@
   --dark-translucent: rgba(17, 22, 36, 0.7);
 }
 
-/* --- Base & Layout --- */
+/* --- Base & Layout (Mobile-First) --- */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -19,7 +19,7 @@
 body {
   font-family: 'Montserrat', sans-serif;
   color: #ffffff;
-  height: 100vh;
+  min-height: 100vh;
   overflow-x: hidden;
   display: flex;
   justify-content: center;
@@ -27,11 +27,10 @@ body {
   flex-direction: column;
   padding: 20px;
   position: relative;
-  padding-top: 50px;
-  padding-bottom: 50px;
 }
 
-#matrix, #vanta-bg {
+#matrix,
+#vanta-bg {
   position: fixed;
   top: 0;
   left: 0;
@@ -54,54 +53,46 @@ body {
 }
 
 .text-background {
-  background: rgba(0, 0, 0, 0.6);
-  border: 2px solid rgba(0, 146, 199, 1);
-  padding: 32px;
-  border-radius: 12px;
-  box-shadow: 0 0 20px rgba(0, 146, 199, 1);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  padding: 2rem;
+  margin-bottom: 2.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 40px;
 }
 
 /* --- Text & Elements --- */
 .logo-img {
   max-width: 120px;
-  margin-bottom: 12px;
-  filter: invert(1);
+  margin-bottom: 1rem;
+  filter: brightness(0) invert(1);
   height: auto;
   margin-top: -35px;
-  filter: brightness(0) invert(1);
 }
 
 #text-slider {
-  min-height: 28px;
+  min-height: 50px; 
   transition: opacity 1s ease-in-out;
-  min-height: 25px;
-  margin-bottom: 55px;
+  margin-bottom: 3rem;
 }
 
 .subtitle {
-  font-size: 14px;
+  font-size: clamp(0.8rem, 2vw, 1rem);
   text-transform: uppercase;
   font-weight: 400;
-  margin-top: 5px;
+  margin-top: 0.5rem;
 }
 
 .we-are-text {
-  font-size: 12px;
+  font-size: clamp(0.7rem, 1.5vw, 0.8rem);
   letter-spacing: 3px;
   opacity: .7;
-  margin-top: 8px;
+  margin-top: 0.5rem;
 }
 
 .main-heading {
-  font-size: clamp(28px, 7vw, 52px);
+  font-size: clamp(1.75rem, 6vw, 3.5rem);
   letter-spacing: 3px;
-  margin: 10px 0;
+  margin: 0.5rem 0;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -126,53 +117,55 @@ body {
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 20px;
-  padding: 20px 30px;
+  padding: 1.5rem 2rem;
   text-align: center;
-  margin-top: 20px;
-  margin-bottom: 20px;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
 }
 
 .countdown {
   display: flex;
   justify-content: center;
-  gap: 15px;
-  margin-top: 20px;
+  gap: 1rem;
+  margin-top: 1.5rem;
   background-color: var(--dark-translucent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: 20px;
-  padding: 20px 30px;
+  padding: 1.5rem 2rem;
+  flex-wrap: wrap;
 }
 
 .countdown-item {
   text-align: center;
   color: var(--white);
+  flex-grow: 1;
 }
 
 .countdown-item .number {
   font-family: 'Courier New', Courier, monospace;
-  font-size: 2.5rem;
+  font-size: clamp(2rem, 5vw, 4.5rem);
   font-weight: 700;
   line-height: 1.2;
 }
 
 .countdown-item .label {
   font-family: 'Courier New', Courier, monospace;
-  font-size: 0.8rem;
+  font-size: clamp(0.7rem, 2vw, 1rem);
   text-transform: uppercase;
-  margin-top: 5px;
+  margin-top: 0.5rem;
   opacity: 0.8;
 }
 
 /* --- Buttons & Forms --- */
 #contactForm {
-  margin-top: 20px;
+  margin-top: 1.5rem;
 }
 
 .contact-button {
   display: inline-block;
-  margin-top: 20px;
+  margin-top: 1.5rem;
   padding: 12px 24px;
   border: 1px solid rgba(0, 146, 199, 1);
   background-color: rgba(0, 146, 199, 1);
@@ -193,12 +186,13 @@ body {
 }
 
 .form-container {
-  margin-top: 40px;
+  margin-top: 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
   max-width: 400px;
+  gap: 1rem;
 }
 
 .email-input {
@@ -210,7 +204,6 @@ body {
   outline: none;
   font-size: 1rem;
   border-radius: 8px;
-  margin-bottom: 10px;
 }
 
 .email-input::placeholder {
@@ -236,10 +229,11 @@ body {
 }
 
 .links-container {
-  margin-top: 20px;
+  margin-top: 1.5rem;
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 1rem;
 }
 
 .btn-link {
@@ -247,7 +241,6 @@ body {
   color: var(--white);
   border: 1px solid rgba(255, 255, 255, 0.2);
   padding: 10px 25px;
-  margin: 5px 0;
   transition: background 0.3s, color 0.3s;
   white-space: nowrap;
   border-radius: 8px;
@@ -305,118 +298,51 @@ body {
 }
 
 /* --- Media Queries --- */
+/* Small devices (e.g., phones) */
 @media (max-width: 768px) {
-  .text-background {
-    padding: 20px;
-  }
-
   .logo-img {
-    max-width: 90px;
+    max-width: 150px; /* Povećano da bi logo bio veći na manjim ekranima */
   }
-
-  .subtitle {
-    font-size: 12px;
-  }
-
-  .main-heading {
-    font-size: clamp(22px, 8vw, 36px);
-  }
-
   .contact-button {
-    padding: 10px 20px;
-    font-size: 14px;
     width: 60%;
   }
 }
 
-@media (max-width: 480px) {
-  .text-background {
-    padding: 16px;
-  }
-
-  .logo-img {
-    max-width: 70px;
-  }
-
-  .main-heading {
-    font-size: 22px;
-    letter-spacing: 2px;
-  }
-
-  .subtitle {
-    font-size: 11px;
-  }
-
-  .contact-button {
-    width: 100%;
-    padding: 10px;
-    font-size: 14px;
-  }
-}
-
+/* Medium devices (e.g., tablets) */
 @media (min-width: 600px) {
   .logo-img {
     max-width: 250px;
   }
-
-  .main-heading {
-    font-size: 2.5rem;
-    letter-spacing: 4px;
-  }
-
-  .countdown-item .number {
-    font-size: 3.5rem;
-  }
-
-  .countdown-item .label {
-    font-size: 1rem;
-  }
-
   .form-container {
     flex-direction: row;
-    gap: 10px;
+    gap: 1rem;
     max-width: none;
   }
-
   .email-input {
     width: 300px;
-    margin-bottom: 0;
   }
-
   .notify-button {
     width: auto;
   }
-
   .links-container {
     flex-direction: row;
-    gap: 15px;
+    gap: 1.5rem;
   }
-
   .btn-link {
     width: auto;
   }
-
   .contact-button {
     width: auto;
-    padding: 18px 40px;
+    padding: 1.125rem 2.5rem;
   }
 }
 
+/* Large devices (e.g., desktops) */
 @media (min-width: 1024px) {
   .logo-img {
     max-width: 300px;
   }
-
-  .main-heading {
-    font-size: 3.5rem;
-    letter-spacing: 5px;
-  }
-
-  .countdown-item .number {
-    font-size: 4.5rem;
-  }
-
   .links-container {
-    gap: 25px;
+    gap: 2rem;
   }
 }
