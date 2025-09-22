@@ -1,0 +1,143 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Montserrat', sans-serif;
+  color: #fff;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#matrix {
+  position: fixed;
+  inset: 0;
+  background: black;
+  z-index: -1;
+}
+
+.coming-soon-container {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  padding: 0 10px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.text-background {
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid rgba(0, 146, 199, 1);
+  padding: 32px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0, 146, 199, 1);
+}
+
+.logo-img {
+  max-width: 120px;
+  margin-bottom: 12px;
+  filter: invert(1);
+}
+
+#text-slider { 
+  min-height: 28px; 
+  transition: opacity 1s ease-in-out; 
+}
+.subtitle { 
+  font-size: 14px; 
+  text-transform: uppercase; 
+}
+
+.we-are-text { 
+  font-size: 12px; 
+  letter-spacing: 3px; 
+  opacity: .7; 
+  margin-top: 8px; 
+}
+
+.main-heading { 
+  font-size: clamp(28px, 7vw, 52px); 
+  letter-spacing: 3px; 
+  margin: 10px 0; 
+}
+
+.contact-button {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 24px;
+  border: 1px solid rgba(0, 146, 199, 1);
+  background-color: rgba(0, 146, 199, 1);
+  color: #000;
+  text-decoration: none;
+  text-transform: uppercase;
+  border-radius: 8px;
+  transition: background-color .3s, color .3s;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.contact-button:hover {
+  background-color: transparent;
+  color: rgba(0, 146, 199, 1);
+}
+
+.cursor {
+  display: inline-block;
+  vertical-align: top;
+  font-weight: bold;
+  color: #0092c7;
+  margin-left: 1px;
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@media (max-width: 768px) {
+  .text-background {
+    padding: 20px;
+  }
+  .logo-img {
+    max-width: 90px;
+  }
+  .subtitle {
+    font-size: 12px;
+  }
+  .main-heading {
+    font-size: clamp(22px, 8vw, 36px);
+  }
+  .contact-button {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .text-background {
+    padding: 16px;
+  }
+  .logo-img {
+    max-width: 70px;
+  }
+  .main-heading {
+    font-size: 22px;
+    letter-spacing: 2px;
+  }
+  .subtitle {
+    font-size: 11px;
+  }
+  .contact-button {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+  }
+}
